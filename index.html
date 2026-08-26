@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="theme-color" content="#F7F5EF">
+
+  <title>Plant Vision AI</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =========================================================
+           PLANT VISION AI
+           Dynamic Day / Twilight / Night Landing Page
+        ========================================================= */
+
+
+    /* =========================================================
+           DAY THEME
+        ========================================================= */
+
+    :root {
+
+      --page-bg: #F7F5EF;
+
+      --surface: #FFFFFF;
+
+      --surface-glass:
+        rgba(255, 255, 255, 0.82);
+
+      --surface-soft:
+        rgba(255, 255, 255, 0.68);
+
+      --primary: #2F6B4F;
+
+      --primary-light: #4C8C6B;
+
+      --accent: #E7A24D;
+
+      --text-primary: #1E2B23;
+
+      --text-secondary: #5C6B62;
+
+      --border: #E7E2D6;
+
+      --feature-bg:
+        rgba(47, 107, 79, 0.08);
+
+      --shadow:
+        rgba(30, 43, 35, 0.12);
+
+      --overlay-left:
+        rgba(247, 245, 239, 0.96);
+
+      --overlay-middle:
+        rgba(247, 245, 239, 0.72);
+
+      --overlay-right:
+        rgba(247, 245, 239, 0.04);
+
+      --plant-top: #DDEBD8;
+
+      --plant-bottom: #A9C69F;
+
+      --plant-stem: #2F6B4F;
+
+      --plant-leaf: #4C8C6B;
+
+    }
+
+
+    /* =========================================================
+           NIGHT THEME
+        ========================================================= */
+
+    .page.night {
+
+      --page-bg: #0D2119;
+
+      --surface: #152D22;
+
+      --surface-glass:
+        rgba(21, 45, 34, 0.84);
+
+      --surface-soft:
+        rgba(255, 255, 255, 0.055);
+
+      --primary: #75B98A;
+
+      --primary-light: #8CCB9B;
+
+      --accent: #E7A24D;
+
+      --text-primary: #F1F5EF;
+
+      --text-secondary: #AAB9AE;
+
+      --border:
+        rgba(185, 215, 194, 0.13);
+
+      --feature-bg:
+        rgba(117, 185, 138, 0.10);
+
+      --shadow:
+        rgba(0, 0, 0, 0.38);
+
+      --overlay-left:
+        rgba(13, 33, 25, 0.92);
+
+      --overlay-middle:
+        rgba(13, 33, 25, 0.60);
+
+      --overlay-right:
+        rgba(13, 33, 25, 0.04);
+
+      --plant-top: #1C3A2B;
+
+      --plant-bottom: #10251B;
+
+      --plant-stem: #477A58;
+
+      --plant-leaf: #4C8059;
+
+    }
+
+
+    /* =========================================================
+           TWILIGHT THEME
+        ========================================================= */
+
+    .page.twilight {
+
+      --page-bg: #F1E8D7;
+
+      --surface:
+        rgba(255, 248, 235, 0.92);
+
+      --surface-glass:
+        rgba(255, 248, 235, 0.80);
+
+      --surface-soft:
+        rgba(255, 245, 225, 0.65);
+
+      --primary: #476B4D;
+
+      --primary-light: #75955D;
+
+      --accent: #D98545;
+
+      --text-primary: #302D25;
+
+      --text-secondary: #70695D;
+
+      --border:
+        rgba(130, 105, 72, 0.18);
+
+      --feature-bg:
+        rgba(217, 133, 69, 0.09);
+
+      --shadow:
+        rgba(71, 52, 31, 0.15);
+
+      --overlay-left:
+        rgba(241, 232, 215, 0.91);
+
+      --overlay-middle:
+        rgba(241, 232, 215, 0.48);
+
+      --overlay-right:
+        rgba(241, 232, 215, 0.03);
+
+      --plant-top: #D9D2B7;
+
+      --plant-bottom: #9BA878;
+
+      --plant-stem: #476B4D;
+
+      --plant-leaf: #668356;
+
+    }
+
+
+    /* =========================================================
+           RESET
+        ========================================================= */
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+
+    html,
+    body {
+
+      width: 100%;
+
+      height: 100%;
+
+      overflow: hidden;
+
+      background:
+        var(--page-bg);
+
+    }
+
+
+    body {
+
+      font-family:
+        "Inter",
+        sans-serif;
+
+      color:
+        var(--text-primary);
+
+    }
+
+
+    /* =========================================================
+           PAGE
+        ========================================================= */
+
+    .page {
+
+      position: relative;
+
+      width: 100%;
+
+      height: 100vh;
+
+      min-height: 500px;
+
+      overflow: hidden;
+
+      background:
+        var(--page-bg);
+
+      color:
+        var(--text-primary);
+
+      transition:
+        background-color 2s ease,
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           CANVAS
+        ========================================================= */
+
+    #bgCanvas {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      z-index: 0;
+
+      pointer-events: none;
+
+    }
+
+
+    /* =========================================================
+           ATMOSPHERIC OVERLAY
+        ========================================================= */
+
+    .overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+      background:
+
+        linear-gradient(90deg,
+          var(--overlay-left) 0%,
+          var(--overlay-middle) 43%,
+          var(--overlay-right) 100%);
+
+      transition:
+        background 2s ease;
+
+    }
+
+
+    /* =========================================================
+           BACKGROUND ORBS
+        ========================================================= */
+
+    .orb {
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      z-index: 2;
+
+      filter: blur(2px);
+
+      transition:
+        background 2s ease,
+        opacity 2s ease;
+
+    }
+
+
+    .orb-one {
+
+      width: 320px;
+
+      height: 320px;
+
+      right: -130px;
+
+      top: -120px;
+
+      background:
+        rgba(76, 140, 107, 0.10);
+
+    }
+
+
+    .orb-two {
+
+      width: 250px;
+
+      height: 250px;
+
+      left: -130px;
+
+      bottom: -140px;
+
+      background:
+        rgba(231, 162, 77, 0.08);
+
+    }
+
+
+    .page.night .orb-one {
+
+      background:
+        rgba(117, 185, 138, 0.055);
+
+    }
+
+
+    .page.night .orb-two {
+
+      background:
+        rgba(231, 162, 77, 0.035);
+
+    }
+
+
+    /* =========================================================
+           HEADER
+        ========================================================= */
+
+    header {
+
+      position: absolute;
+
+      top: 0;
+
+      left: 0;
+
+      right: 0;
+
+      height: 82px;
+
+      padding:
+        18px 5vw;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      z-index: 20;
+
+    }
+
+
+    /* =========================================================
+           BRAND
+        ========================================================= */
+
+    .brand {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+    }
+
+
+    .brand-icon {
+
+      width: 45px;
+
+      height: 45px;
+
+      border-radius: 14px;
+
+      display: grid;
+
+      place-items: center;
+
+      color: white;
+
+      font-size: 22px;
+
+      background:
+
+        linear-gradient(145deg,
+          var(--primary-light),
+          var(--primary));
+
+      box-shadow:
+
+        0 10px 25px rgba(47, 107, 79, 0.22);
+
+      transition:
+        background 2s ease,
+        box-shadow 2s ease;
+
+    }
+
+
+    .brand-name {
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size: 19px;
+
+      font-weight: 700;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .brand-subtitle {
+
+      display: block;
+
+      margin-top: 1px;
+
+      font-size: 9px;
+
+      letter-spacing: 1.4px;
+
+      text-transform: uppercase;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           THEME STATUS
+        ========================================================= */
+
+    .header-version {
+
+      padding:
+        8px 13px;
+
+      border-radius: 30px;
+
+      background:
+        var(--surface-soft);
+
+      border:
+        1px solid var(--border);
+
+      color:
+        var(--text-secondary);
+
+      font-size: 10px;
+
+      font-weight: 600;
+
+      backdrop-filter:
+        blur(12px);
+
+      -webkit-backdrop-filter:
+        blur(12px);
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    /* =========================================================
+           HERO
+        ========================================================= */
+
+    .hero {
+
+      position: relative;
+
+      z-index: 5;
+
+      width: 100%;
+
+      height: 100%;
+
+      display: flex;
+
+      align-items: center;
+
+      padding:
+        75px 5vw 35px;
+
+    }
+
+
+    /* =========================================================
+           LEFT CONTENT
+        ========================================================= */
+
+    .content {
+
+      width:
+        min(600px, 54vw);
+
+      animation:
+        contentEnter 0.9s cubic-bezier(.2, .8, .2, 1) both;
+
+    }
+
+
+    @keyframes contentEnter {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(25px);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0);
+
+      }
+
+    }
+
+
+    /* =========================================================
+           AI LABEL
+        ========================================================= */
+
+    .label {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding:
+        7px 12px;
+
+      margin-bottom: 15px;
+
+      border-radius: 30px;
+
+      color:
+        var(--primary);
+
+      background:
+        var(--feature-bg);
+
+      border:
+        1px solid var(--border);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.6px;
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    .label-dot {
+
+      width: 7px;
+
+      height: 7px;
+
+      border-radius: 50%;
+
+      background:
+        #4CAF6D;
+
+      box-shadow:
+        0 0 0 4px rgba(76, 175, 109, 0.12);
+
+    }
+
+
+    /* =========================================================
+           TITLE
+        ========================================================= */
+
+    h1 {
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size:
+        clamp(48px, 5.5vw, 82px);
+
+      line-height:
+        0.98;
+
+      letter-spacing:
+        -4px;
+
+      font-weight:
+        800;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    h1 span {
+
+      color:
+        var(--primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           DESCRIPTION
+        ========================================================= */
+
+    .description {
+
+      max-width: 530px;
+
+      margin-top: 20px;
+
+      font-size:
+        clamp(14px, 1.15vw, 17px);
+
+      line-height: 1.65;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           FEATURES
+        ========================================================= */
+
+    .features {
+
+      display: flex;
+
+      gap: 9px;
+
+      margin-top: 23px;
+
+    }
+
+
+    .feature {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      padding:
+        8px 11px;
+
+      border-radius: 12px;
+
+      background:
+        var(--surface-glass);
+
+      border:
+        1px solid var(--border);
+
+      box-shadow:
+        0 5px 20px var(--shadow);
+
+      font-size: 10px;
+
+      font-weight: 600;
+
+      color:
+        var(--text-secondary);
+
+      white-space: nowrap;
+
+      backdrop-filter:
+        blur(10px);
+
+      -webkit-backdrop-filter:
+        blur(10px);
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    .feature-icon {
+
+      width: 22px;
+
+      height: 22px;
+
+      display: grid;
+
+      place-items: center;
+
+      border-radius: 7px;
+
+      background:
+        var(--feature-bg);
+
+      color:
+        var(--primary);
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    /* =========================================================
+           DOWNLOAD
+        ========================================================= */
+
+    .download-area {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 14px;
+
+      margin-top: 27px;
+
+    }
+
+
+    .download {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 10px;
+
+      min-width: 195px;
+
+      padding:
+        14px 20px;
+
+      border-radius: 14px;
+
+      background:
+        var(--primary);
+
+      color: white;
+
+      text-decoration: none;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      box-shadow:
+        0 12px 28px rgba(47, 107, 79, 0.25);
+
+      transition:
+        transform .25s ease,
+        background 2s ease,
+        box-shadow 2s ease;
+
+    }
+
+
+    .download:hover {
+
+      transform:
+        translateY(-3px);
+
+    }
+
+
+    .download-symbol {
+
+      width: 27px;
+
+      height: 27px;
+
+      border-radius: 8px;
+
+      display: grid;
+
+      place-items: center;
+
+      background:
+        rgba(255, 255, 255, 0.13);
+
+      font-size: 15px;
+
+    }
+
+
+    .download-info {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 2px;
+
+    }
+
+
+    .download-info strong {
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size: 12px;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .download-info span {
+
+      font-size: 10px;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           RIGHT VISUAL
+        ========================================================= */
+
+    .visual {
+
+      position: absolute;
+
+      right: 5vw;
+
+      top: 50%;
+
+      width:
+        min(440px, 34vw);
+
+      height:
+        min(440px, 65vh);
+
+      transform:
+        translateY(-50%);
+
+      z-index: 7;
+
+    }
+
+
+    /* =========================================================
+           MAIN PLANT CARD
+        ========================================================= */
+
+    .plant-card {
+
+      position: absolute;
+
+      right: 0;
+
+      top: 50%;
+
+      width: 320px;
+
+      height: 390px;
+
+      transform:
+        translateY(-50%);
+
+      overflow: hidden;
+
+      border-radius: 30px;
+
+      background:
+        var(--surface-glass);
+
+      border:
+        1px solid var(--border);
+
+      box-shadow:
+        0 35px 80px var(--shadow);
+
+      backdrop-filter:
+        blur(20px);
+
+      -webkit-backdrop-filter:
+        blur(20px);
+
+      animation:
+        cardFloat 5s ease-in-out infinite;
+
+      transition:
+        background 2s ease,
+        border-color 2s ease,
+        box-shadow 2s ease;
+
+    }
+
+
+    @keyframes cardFloat {
+
+      0%,
+      100% {
+
+        transform:
+          translateY(-50%) rotate(1deg);
+
+      }
+
+      50% {
+
+        transform:
+          translateY(calc(-50% - 9px)) rotate(-1deg);
+
+      }
+
+    }
+
+
+    /* =========================================================
+           PLANT IMAGE
+        ========================================================= */
+
+    .plant-image {
+
+      height: 225px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      background:
+
+        radial-gradient(circle at 50% 28%,
+          rgba(231, 162, 77, 0.35),
+          transparent 21%),
+
+        linear-gradient(145deg,
+          var(--plant-top),
+          var(--plant-bottom));
+
+      transition:
+        background 2s ease;
+
+    }
+
+
+    /* =========================================================
+           PLANT STEM
+        ========================================================= */
+
+    .plant-stem {
+
+      position: absolute;
+
+      width: 7px;
+
+      height: 150px;
+
+      left: 50%;
+
+      bottom: 0;
+
+      transform:
+        translateX(-50%) rotate(-5deg);
+
+      border-radius: 10px;
+
+      background:
+        var(--plant-stem);
+
+      transition:
+        background 2s ease;
+
+    }
+
+
+    /* =========================================================
+           PLANT LEAVES
+        ========================================================= */
+
+    .leaf {
+
+      position: absolute;
+
+      width: 85px;
+
+      height: 45px;
+
+      border-radius:
+        100% 0 100% 0;
+
+      background:
+        var(--plant-leaf);
+
+      box-shadow:
+        inset -8px -5px 15px rgba(0, 0, 0, 0.08);
+
+      transition:
+        background 2s ease;
+
+    }
+
+
+    .leaf-one {
+
+      left: 38%;
+
+      bottom: 100px;
+
+      transform:
+        rotate(-28deg);
+
+    }
+
+
+    .leaf-two {
+
+      left: 49%;
+
+      bottom: 140px;
+
+      transform:
+        rotate(35deg);
+
+    }
+
+
+    .leaf-three {
+
+      left: 25%;
+
+      bottom: 65px;
+
+      transform:
+        rotate(-42deg);
+
+    }
+
+
+    .leaf-four {
+
+      left: 52%;
+
+      bottom: 55px;
+
+      transform:
+        rotate(38deg);
+
+    }
+
+
+    /* =========================================================
+           ANALYSIS LABEL
+        ========================================================= */
+
+    .plant-image::after {
+
+      content:
+        "AI PLANT ANALYSIS";
+
+      position: absolute;
+
+      left: 17px;
+
+      top: 17px;
+
+      padding:
+        7px 10px;
+
+      border-radius: 9px;
+
+      color: white;
+
+      background:
+        rgba(47, 107, 79, 0.85);
+
+      font-size: 8px;
+
+      font-weight: 800;
+
+      letter-spacing: 1px;
+
+    }
+
+
+    /* =========================================================
+           PLANT INFO
+        ========================================================= */
+
+    .plant-info {
+
+      padding:
+        18px 20px;
+
+    }
+
+
+    .plant-name {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+    }
+
+
+    .plant-name strong {
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size: 18px;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .health {
+
+      padding:
+        5px 9px;
+
+      border-radius: 20px;
+
+      background:
+        rgba(76, 175, 109, 0.12);
+
+      color:
+        #4CAF6D;
+
+      font-size: 9px;
+
+      font-weight: 800;
+
+    }
+
+
+    /* =========================================================
+           CONFIDENCE
+        ========================================================= */
+
+    .confidence {
+
+      margin-top: 13px;
+
+    }
+
+
+    .confidence-header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      margin-bottom: 6px;
+
+      font-size: 9px;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .progress {
+
+      height: 6px;
+
+      overflow: hidden;
+
+      border-radius: 10px;
+
+      background:
+        rgba(120, 140, 125, 0.16);
+
+    }
+
+
+    .progress span {
+
+      display: block;
+
+      width: 94%;
+
+      height: 100%;
+
+      border-radius: inherit;
+
+      background:
+        #4CAF6D;
+
+    }
+
+
+    /* =========================================================
+           FLOATING CARDS
+        ========================================================= */
+
+    .floating-card {
+
+      position: absolute;
+
+      z-index: 10;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding:
+        10px 12px;
+
+      border-radius: 14px;
+
+      background:
+        var(--surface-glass);
+
+      border:
+        1px solid var(--border);
+
+      box-shadow:
+        0 15px 35px var(--shadow);
+
+      backdrop-filter:
+        blur(15px);
+
+      -webkit-backdrop-filter:
+        blur(15px);
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    .floating-icon {
+
+      width: 32px;
+
+      height: 32px;
+
+      display: grid;
+
+      place-items: center;
+
+      border-radius: 10px;
+
+      font-size: 15px;
+
+    }
+
+
+    .floating-text strong {
+
+      display: block;
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size: 10px;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .floating-text span {
+
+      font-size: 8px;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .disease-card {
+
+      left: 0;
+
+      top: 17%;
+
+      animation:
+        smallFloat 4.2s ease-in-out infinite;
+
+    }
+
+
+    .disease-card .floating-icon {
+
+      background:
+        rgba(76, 175, 109, 0.12);
+
+    }
+
+
+    .fresh-card {
+
+      right: -15px;
+
+      bottom: 17%;
+
+      animation:
+        smallFloat 4.7s .5s ease-in-out infinite;
+
+    }
+
+
+    .fresh-card .floating-icon {
+
+      background:
+        rgba(231, 162, 77, 0.14);
+
+    }
+
+
+    @keyframes smallFloat {
+
+      0%,
+      100% {
+
+        transform:
+          translateY(0);
+
+      }
+
+      50% {
+
+        transform:
+          translateY(-8px);
+
+      }
+
+    }
+
+
+    /* =========================================================
+           AI BADGE
+        ========================================================= */
+
+    .ai-badge {
+
+      position: absolute;
+
+      right: 41vw;
+
+      bottom: 15%;
+
+      z-index: 12;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding:
+        10px 13px;
+
+      border-radius: 14px;
+
+      background:
+        var(--surface-glass);
+
+      border:
+        1px solid var(--border);
+
+      box-shadow:
+        0 12px 30px var(--shadow);
+
+      backdrop-filter:
+        blur(12px);
+
+      -webkit-backdrop-filter:
+        blur(12px);
+
+      animation:
+        badgeFloat 4s ease-in-out infinite;
+
+      transition:
+        all 2s ease;
+
+    }
+
+
+    @keyframes badgeFloat {
+
+      0%,
+      100% {
+
+        transform:
+          translateY(0);
+
+      }
+
+      50% {
+
+        transform:
+          translateY(-7px);
+
+      }
+
+    }
+
+
+    .ai-icon {
+
+      width: 30px;
+
+      height: 30px;
+
+      border-radius: 9px;
+
+      display: grid;
+
+      place-items: center;
+
+      background:
+        rgba(231, 162, 77, 0.16);
+
+      color:
+        var(--accent);
+
+    }
+
+
+    .ai-text strong {
+
+      display: block;
+
+      font-family:
+        "Poppins",
+        sans-serif;
+
+      font-size: 11px;
+
+      color:
+        var(--text-primary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    .ai-text span {
+
+      font-size: 9px;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           FOOTER
+        ========================================================= */
+
+    .footer {
+
+      position: absolute;
+
+      left: 5vw;
+
+      bottom: 20px;
+
+      z-index: 20;
+
+      font-size: 9px;
+
+      letter-spacing:
+        0.7px;
+
+      color:
+        var(--text-secondary);
+
+      transition:
+        color 2s ease;
+
+    }
+
+
+    /* =========================================================
+           NIGHT ATMOSPHERE
+        ========================================================= */
+
+    .page.night .plant-image::after {
+
+      background:
+        rgba(47, 107, 79, 0.72);
+
+    }
+
+
+    .page.night .brand-icon {
+
+      box-shadow:
+        0 10px 30px rgba(117, 185, 138, 0.14);
+
+    }
+
+
+    .page.night .download {
+
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.30);
+
+    }
+
+
+    /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+    @media (max-width: 1100px) {
+
+      .visual {
+
+        right: 2vw;
+
+      }
+
+      .plant-card {
+
+        width: 290px;
+
+        height: 365px;
+
+      }
+
+      .plant-image {
+
+        height: 205px;
+
+      }
+
+      .ai-badge {
+
+        right: 39vw;
+
+      }
+
+    }
+
+
+    @media (max-width: 850px) {
+
+      .content {
+
+        width: 62%;
+
+      }
+
+      .visual {
+
+        right: -20px;
+
+        opacity: 0.38;
+
+      }
+
+      .ai-badge {
+
+        display: none;
+
+      }
+
+      .features {
+
+        flex-wrap: wrap;
+
+      }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+      .overlay {
+
+        background:
+
+          linear-gradient(90deg,
+            var(--overlay-left),
+            var(--overlay-middle));
+
+      }
+
+      .content {
+
+        width: 90%;
+
+      }
+
+      h1 {
+
+        font-size:
+          clamp(42px, 12vw, 65px);
+
+        letter-spacing:
+          -3px;
+
+      }
+
+      .description {
+
+        max-width: 440px;
+
+      }
+
+      .visual {
+
+        right: -100px;
+
+        opacity: 0.15;
+
+      }
+
+      .header-version {
+
+        display: none;
+
+      }
+
+      .footer {
+
+        display: none;
+
+      }
+
+    }
+
+
+    /* =========================================================
+           SHORT LANDSCAPE SCREENS
+        ========================================================= */
+
+    @media (max-height: 650px) {
+
+      .content {
+
+        transform:
+          scale(0.88);
+
+        transform-origin:
+          left center;
+
+      }
+
+      .plant-card {
+
+        height: 330px;
+
+      }
+
+      .plant-image {
+
+        height: 185px;
+
+      }
+
+      .features {
+
+        margin-top: 15px;
+
+      }
+
+      .download-area {
+
+        margin-top: 18px;
+
+      }
+
+    }
+
+
+    @media (max-height: 550px) {
+
+      .brand-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 11px;
+
+      }
+
+      header {
+
+        height: 65px;
+
+        padding-top: 12px;
+
+      }
+
+      .hero {
+
+        padding-top: 55px;
+
+      }
+
+      .plant-card {
+
+        width: 250px;
+
+        height: 300px;
+
+      }
+
+      .plant-image {
+
+        height: 165px;
+
+      }
+
+      .plant-info {
+
+        padding: 14px 16px;
+
+      }
+
+      .floating-card {
+
+        transform:
+          scale(0.85);
+
+      }
+
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="page" id="appPage">
+
+
+    <!-- =====================================================
+         ANIMATED BACKGROUND
+    ====================================================== -->
+
+    <canvas id="bgCanvas"></canvas>
+
+
+    <!-- =====================================================
+         ATMOSPHERE
+    ====================================================== -->
+
+    <div class="overlay" id="atmosphere"></div>
+
+
+    <div class="orb orb-one"></div>
+
+    <div class="orb orb-two"></div>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+
+
+      <div class="brand">
+
+
+        <div class="brand-icon">
+
+          🌿
+
+        </div>
+
+
+        <div>
+
+          <div class="brand-name">
+
+            Plant Vision AI
+
+          </div>
+
+
+          <span class="brand-subtitle">
+
+            Intelligent Plant Care
+
+          </span>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- JS changes this -->
+      <div class="header-version" id="themeStatus">
+
+        ☀️ Day
+
+      </div>
+
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <main class="hero">
+
+
+      <!-- =================================================
+             LEFT CONTENT
+        ================================================== -->
+
+      <section class="content">
+
+
+        <div class="label">
+
+          <span class="label-dot"></span>
+
+          AI-powered agriculture
+
+        </div>
+
+
+        <h1>
+
+          See deeper<br>
+
+          into your
+
+          <span>
+            plants.
+          </span>
+
+        </h1>
+
+
+        <p class="description">
+
+          Plant Vision AI uses advanced computer vision
+          to understand your plants and produce.
+          Detect diseases, assess freshness, receive
+          smart care recommendations and make better
+          decisions with AI-powered agricultural
+          intelligence.
+
+        </p>
+
+
+        <!-- =================================================
+                 FEATURES
+            ================================================== -->
+
+        <div class="features">
+
+
+          <div class="feature">
+
+            <span class="feature-icon">
+
+              🔬
+
+            </span>
+
+            Disease Detection
+
+          </div>
+
+
+          <div class="feature">
+
+            <span class="feature-icon">
+
+              ✨
+
+            </span>
+
+            Freshness AI
+
+          </div>
+
+
+          <div class="feature">
+
+            <span class="feature-icon">
+
+              💡
+
+            </span>
+
+            Smart Care
+
+          </div>
+
+
+          <div class="feature">
+
+            <span class="feature-icon">
+
+              📊
+
+            </span>
+
+            Analytics
+
+          </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+                 DOWNLOAD
+            ================================================== -->
+
+        <div class="download-area">
+
+
+          <a href="PlantVisionAI.apk" download class="download">
+
+            <span class="download-symbol">
+
+              ↓
+
+            </span>
+
+
+            Download Plant Vision AI
+
+          </a>
+
+
+          <div class="download-info">
+
+            <strong>
+
+              Android App
+
+            </strong>
+
+
+            <span>
+
+              Version 1.0.0 • Free
+
+            </span>
+
+          </div>
+
+
+        </div>
+
+
+      </section>
+
+
+      <!-- =================================================
+             AI BADGE
+        ================================================== -->
+
+      <div class="ai-badge">
+
+
+        <div class="ai-icon">
+
+          ✦
+
+        </div>
+
+
+        <div class="ai-text">
+
+
+          <strong>
+
+            Gemini Vision AI
+
+          </strong>
+
+
+          <span>
+
+            Intelligent visual analysis
+
+          </span>
+
+
+        </div>
+
+
+      </div>
+
+
+      <!-- =================================================
+             RIGHT VISUAL
+        ================================================== -->
+
+      <div class="visual">
+
+
+        <!-- =================================================
+                 HEALTH CARD
+            ================================================== -->
+
+        <div class="floating-card disease-card">
+
+
+          <div class="floating-icon">
+
+            🔬
+
+          </div>
+
+
+          <div class="floating-text">
+
+
+            <strong>
+
+              Plant Health
+
+            </strong>
+
+
+            <span>
+
+              Healthy • 94% confidence
+
+            </span>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+                 MAIN PLANT CARD
+            ================================================== -->
+
+        <div class="plant-card">
+
+
+          <div class="plant-image">
+
+
+            <div class="plant-stem"></div>
+
+
+            <div class="leaf leaf-one"></div>
+
+            <div class="leaf leaf-two"></div>
+
+            <div class="leaf leaf-three"></div>
+
+            <div class="leaf leaf-four"></div>
+
+
+          </div>
+
+
+          <div class="plant-info">
+
+
+            <div class="plant-name">
+
+
+              <strong>
+
+                Plant Analysis
+
+              </strong>
+
+
+              <span class="health">
+
+                HEALTHY
+
+              </span>
+
+
+            </div>
+
+
+            <div class="confidence">
+
+
+              <div class="confidence-header">
+
+
+                <span>
+
+                  AI Confidence
+
+                </span>
+
+
+                <strong>
+
+                  94%
+
+                </strong>
+
+
+              </div>
+
+
+              <div class="progress">
+
+                <span></span>
+
+              </div>
+
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+                 FRESHNESS CARD
+            ================================================== -->
+
+        <div class="floating-card fresh-card">
+
+
+          <div class="floating-icon">
+
+            🌱
+
+          </div>
+
+
+          <div class="floating-text">
+
+
+            <strong>
+
+              Quality Assessment
+
+            </strong>
+
+
+            <span>
+
+              Freshness detected
+
+            </span>
+
+
+          </div>
+
+
+        </div>
+
+
+      </div>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <div class="footer">
+
+      Powered by Advanced AI & Gemini Vision
+      •
+      Plant Vision AI
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =========================================================
+     LOTTIE
+========================================================= -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+
+  <!-- =========================================================
+     YOUR ANIMATION
+========================================================= -->
+
+  <script src="script.js"></script>
+
+
+  <!-- =========================================================
+     THEME BRIDGE
+     
+     This watches the day/night state produced by script.js.
+     It also works as a fallback if your JS doesn't expose
+     a daylight value yet.
+========================================================= -->
+
+  <script>
+
+    (function () {
+
+      const page =
+        document.getElementById("appPage");
+
+      const status =
+        document.getElementById("themeStatus");
+
+
+      /*
+       * This function is intentionally exposed globally.
+       *
+       * Your animation JS can call:
+       *
+       * updatePlantVisionTheme(0.8)
+       *
+       * 1.0 = daytime
+       * 0.5 = twilight
+       * 0.0 = night
+       */
+
+      window.updatePlantVisionTheme =
+        function (daylight) {
+
+
+          daylight =
+            Math.max(
+              0,
+              Math.min(
+                1,
+                daylight
+              )
+            );
+
+
+          page.classList.remove(
+            "night",
+            "twilight"
+          );
+
+
+          if (daylight < 0.18) {
+
+            page.classList.add(
+              "night"
+            );
+
+
+            if (status) {
+
+              status.innerHTML =
+                "🌙 Night";
+
+            }
+
+          }
+
+          else if (daylight < 0.42) {
+
+            page.classList.add(
+              "twilight"
+            );
+
+
+            if (status) {
+
+              status.innerHTML =
+                "🌅 Twilight";
+
+            }
+
+          }
+
+          else {
+
+            if (status) {
+
+              status.innerHTML =
+                "☀️ Day";
+
+            }
+
+          }
+
+        };
+
+
+      /*
+       * Small fallback clock.
+       *
+       * This means the page will still change theme even
+       * if script.js hasn't connected to the theme bridge.
+       *
+       * It uses local browser time.
+       */
+
+      function clockFallback() {
+
+        const now =
+          new Date();
+
+        const hour =
+          now.getHours() +
+          now.getMinutes() / 60;
+
+
+        let daylight;
+
+
+        if (hour < 6) {
+
+          daylight = 0;
+
+        }
+
+        else if (hour < 8) {
+
+          daylight =
+            (hour - 6) / 2;
+
+        }
+
+        else if (hour < 17) {
+
+          daylight = 1;
+
+        }
+
+        else if (hour < 21) {
+
+          daylight =
+            1 -
+            ((hour - 17) / 4);
+
+        }
+
+        else {
+
+          daylight = 0;
+
+        }
+
+
+        window.updatePlantVisionTheme(
+          daylight
+        );
+
+      }
+
+
+      /*
+       * Run fallback immediately.
+       */
+
+      clockFallback();
+
+
+      /*
+       * Update every minute.
+       */
+
+      setInterval(
+        clockFallback,
+        60000
+      );
+
+
+    })();
+
+  </script>
+
+
+</body>
+
+</html>
